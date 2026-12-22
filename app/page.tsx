@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useRef, Suspense } from "react";
+import { useState, useRef, useEffect, Suspense } from "react";
 import { useSearchParams } from "next/navigation";
 import { motion, AnimatePresence } from "framer-motion";
 import { Heart, MapPin, Calendar, Music, Pause, Copy, Check } from "lucide-react";
@@ -17,7 +17,40 @@ function WeddingContent() {
   const [isPlaying, setIsPlaying] = useState(false);  // Ini untuk memutar musik //
   const [copied, setCopied] = useState(false);        // Ini untuk menampilkan kalau sudah di copy pada no rek //
   const audioRef = useRef<HTMLAudioElement | null>(null);
+  const targetDate = new Date("2026-12-31T14:00:00+08:00").getTime();
 
+
+  const [timeLeft, setTimeLeft] = useState({
+    days: 0,
+    hours: 0,
+    minutes: 0,
+    seconds: 0,
+  });
+
+  useEffect(() => {
+    const timer = setInterval(() => {
+      const now = new Date().getTime();
+      const distance = targetDate - now;
+
+      if (distance <= 0) {
+        clearInterval(timer);
+        setTimeLeft({ days: 0, hours: 0, minutes: 0, seconds: 0 });
+        return;
+      }
+
+      setTimeLeft({
+        days: Math.floor(distance / (1000 * 60 * 60 * 24)),
+        hours: Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60)),
+        minutes: Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60)),
+        seconds: Math.floor((distance % (1000 * 60)) / 1000),
+      });
+    }, 1000);
+
+    return () => clearInterval(timer);
+  }, [targetDate]);
+
+  // Format angka agar selalu 2 digit (misal: 9 menjadi 09)
+  const formatTime = (num: number) => String(num).padStart(2, "0");
 
   // Ini adalah code untuk mengatur jika tombol BUKA UNDANGAN di klik maka akan masuk ke tampilan berikutnya //
   const handleOpen = () => {
@@ -89,7 +122,7 @@ function WeddingContent() {
       </AnimatePresence>
 
       <section className="relative w-full h-screen flex flex-col items-center justify-end pb-28 px-6 text-center bg-cover bg-center"
-        style={{ backgroundImage: "url('/Awal.jpg')" }}
+        style={{ backgroundImage: "url('/bacground.webp')" }}
       >
         {/* Lapisan gelap tipis di bagian bawah agar teks putih terbaca */}
         <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-black/15 to-transparent" />
@@ -117,8 +150,6 @@ function WeddingContent() {
         </section>
       </div>
 
-      
-      // Profil Mempelai //
       <section className="max-w-4xl mx-auto px-6 py-20 bg white">
         <div className="grid grid-cols-1 md:grid-cols-2 gap-14 md:gap-8 text-center">
           <div className="flex flex-col items-center">
@@ -178,30 +209,102 @@ function WeddingContent() {
         </div>
       </section>
 
+      <section
+        className="relative w-full py-20 px-6 bg-cover bg-center text-center overflow-hidden"
+        style={{ backgroundImage: "url('/awal.jpg')" }}
+      >
+        <div className="absolute inset-0 bg-[#f7f2e8]/80 backdrop-blur-[2px]"/>
+        <div className="relative z-10 max-w-2xl mx-auto flex flex-col items-center">
+          <div className="w-full max-w-md px-8 py-12 rounded-2xl bg-white/45 backdrop-blur-md border border-white/60 shadow-sm mb-14">
+            <h3 className="text-2xl font-serif tracking-widest text-neutral-800 uppercase mb-6">
+              Pawiwahan
+            </h3>
 
-      
-        {/* Detail Acara */}
-      <section className="p-8 rounded-2xl bg-[var(--bg-card)] shadow-sm border border-black/5 space-y-4">
-        <Calendar className="w-6 h-6 mx-auto text-[var(--accent)]" />
-        <h3 className="text-xl font-serif">Resepsi Pernikahan</h3>
-        <p className="text-sm text-[var(--text-muted)]">
-          Minggu, 20 Desember 2026 <br />
-          Pukul 10.00 WITA – Selesai
-        </p>
-        <div className="pt-2 flex items-center justify-center gap-2 text-sm text-[var(--text-muted)]">
-          <MapPin className="w-4 h-4 text-[var(--accent)]" />
-          <span>Denpasar, Bali</span>
+            <div className="space-y-1.5 text-sm italic text-neutral-700 mb-6 font-serif">
+              <p>Kamis, 31 Desember 2026</p>
+              <p>14:00 WITA – Selesai</p>
+            </div>
+
+            <div className="space-y-1 text-sm italic text-neutral-700 mb-8 font-serif">
+              <p>Bertempat di</p>
+              <p className="text-base font-medium not-italic text-neutral-800">
+                Abang, Karangasem, Bali
+              </p>
+            </div>
+
+            <a
+              href="https://maps.google.com"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-block px-7 py-2.5 rounded-full bg-[#b89f6d] text-white text-xs font-medium tracking-wider uppercase shadow-sm hover:opacity-90 transition"
+            >
+              Map Lokasi Acara
+            </a>
+          </div>
+
+          {/* Kalimat Penutup & Keluarga Besar */}
+          <div className="space-y-5 font-serif italic text-neutral-800">
+            <p className="text-sm md:text-base leading-relaxed max-w-xl mx-auto">
+              Merupakan suatu kebahagiaan dan kehormatan bagi kami, apabila
+              Bapak/Ibu/Saudara/i, berkenan hadir untuk memberikan doa restu.
+            </p>
+            <p className="text-sm md:text-base">
+              Atas kehadiran dan doa restunya kami ucapkan terimakasih
+            </p>
+
+            <div className="pt-4 space-y-1 not-italic font-serif">
+              <p className="text-sm font-semibold italic mb-2">
+                Kami yang berbahagia
+              </p>
+              <p className="text-base font-semibold">Kel. I Nyoman Zilong</p>
+              <p className="text-sm">&amp;</p>
+              <p className="text-base font-semibold">Kel. I Gede Lance</p>
+            </div>
+          </div>
         </div>
-        <a
-          href="https://maps.google.com"
-          target="_blank"
-          className="inline-block mt-2 px-6 py-2 rounded-full border border-[var(--accent)] text-[var(--accent)] text-sm hover:bg-[var(--accent)] hover:text-white transition"
-        >
-          Lihat Lokasi
-        </a>
       </section>
-    
 
+      {/* Bagian Countdown / Hari Bahagia */}
+      <section className="w-full py-20 px-6 bg-[#f6efe2] text-center">
+        <h2 className="text-5xl md:text-6xl font-kaushan text-neutral-800 mb-12">
+          Hari Bahagia
+        </h2>
+
+        <div className="max-w-3xl mx-auto grid grid-cols-2 sm:grid-cols-4 gap-4 md:gap-6">
+          {/* Hari */}
+          <div className="bg-[#baa46d] text-white rounded-2xl py-8 px-4 shadow-sm">
+            <p className="text-4xl md:text-5xl font-serif mb-2">
+              {formatTime(timeLeft.days)}
+            </p>
+            <p className="text-sm md:text-base font-serif tracking-wide">Hari</p>
+          </div>
+
+          {/* Jam */}
+          <div className="bg-[#baa46d] text-white rounded-2xl py-8 px-4 shadow-sm">
+            <p className="text-4xl md:text-5xl font-serif mb-2">
+              {formatTime(timeLeft.hours)}
+            </p>
+            <p className="text-sm md:text-base font-serif tracking-wide">Jam</p>
+          </div>
+
+          {/* Menit */}
+          <div className="bg-[#baa46d] text-white rounded-2xl py-8 px-4 shadow-sm">
+            <p className="text-4xl md:text-5xl font-serif mb-2">
+              {formatTime(timeLeft.minutes)}
+            </p>
+            <p className="text-sm md:text-base font-serif tracking-wide">Menit</p>
+          </div>
+
+          {/* Detik */}
+          <div className="bg-[#baa46d] text-white rounded-2xl py-8 px-4 shadow-sm">
+            <p className="text-4xl md:text-5xl font-serif mb-2">
+              {formatTime(timeLeft.seconds)}
+            </p>
+            <p className="text-sm md:text-base font-serif tracking-wide">Detik</p>
+          </div>
+        </div>
+      </section>
+      
       {/* Amplop Digital */}
       <section className="p-8 rounded-2xl bg-[var(--bg-card)] shadow-sm border border-black/5 space-y-3">
         <h3 className="text-xl font-serif">Amplop Digital</h3>
@@ -218,6 +321,7 @@ function WeddingContent() {
 
 
       {/* Tombol Musik Mengambang */}
+      <audio ref={audioRef} src="/bidadari.mp3" loop preload="auto" />
       {isOpen && (
         <button
           onClick={toggleMusic}
