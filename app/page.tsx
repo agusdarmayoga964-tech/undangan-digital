@@ -68,7 +68,7 @@ function WeddingContent() {
       audioRef.current.pause();
       setIsPlaying(false);
     } else {
-      audioRef.current.play();
+      audioRef.current.play().catch();
       setIsPlaying(true);
     }
   };
@@ -83,9 +83,6 @@ function WeddingContent() {
 
   return (
     <main className="min-h-screen relative overflow-x-hidden">
-      {/* Musik Latar: taruh file music.mp3 di dalam folder public/ */}
-      <audio ref={audioRef} src="/music.mp3" loop />
-
       {/* Cover / Sampul Depan */}
       <AnimatePresence>
         {!isOpen && (
@@ -94,7 +91,7 @@ function WeddingContent() {
             exit={{ y: "-100%", opacity: 0 }}
             transition={{ duration: 0.8, ease: "easeInOut" }}
             className="fixed inset-0 z-50 flex flex-col items-center justify-between py-14 px-6 text-center bg-cover bg-center"
-            style={{ backgroundImage: "url('/cover.jpg')" }}
+            style={{ backgroundImage: "url('/foto_4.jpg')" }}
           >
             <div className="absolute inset-0 bg-gradient-to-b from-black/70 via-black/20 to-black/75" />
             <div className="relative z-10 text-white">
@@ -122,7 +119,7 @@ function WeddingContent() {
       </AnimatePresence>
 
       <section className="relative w-full h-screen flex flex-col items-center justify-end pb-28 px-6 text-center bg-cover bg-center"
-        style={{ backgroundImage: "url('/bacground.webp')" }}
+        style={{ backgroundImage: "url('/foto_1.jpg')" }}
       >
         {/* Lapisan gelap tipis di bagian bawah agar teks putih terbaca */}
         <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-black/15 to-transparent" />
@@ -150,18 +147,18 @@ function WeddingContent() {
         </section>
       </div>
 
-      <section className="max-w-4xl mx-auto px-6 py-20 bg white">
+      <section className="max-w-4xl mx-auto px-6 py-20 bg-white">
         <div className="grid grid-cols-1 md:grid-cols-2 gap-14 md:gap-8 text-center">
           <div className="flex flex-col items-center">
             <div className="w-65 h-72 rounded-full overflow-hidden shadow-md mb-6 border-4 border-[var(--bg-primary)]">
               <img
-              src="/Pria.jpg"
+              src="/pria.jpg"
               alt="Mempelai Pria"
-              className="w-full h-full object-cover objec-top" 
+              className="w-full h-full object-cover object-top" 
               >
               </img>
             </div>
-            <h3 className="text-4xl font-kauushan text-[#c5b595] mb-1">
+            <h3 className="text-4xl font-kaushan text-[#c5b595] mb-1">
               Agus
             </h3>
             <h4 className="text-sm font-serif font-semibold text-neutral-800 mb-3">
@@ -182,13 +179,13 @@ function WeddingContent() {
           <div className="flex flex-col items-center">
             <div className="w-65 h-72 rounded-full overflow-hidden shadow-md mb-6 border-4 border-[var(--bg-primary)]">
               <img
-              src="/Wanita.jpg"
+              src="/wanita.jpg"
               alt="Mempelai Wanita"
-              className="w-full h-full object-cover objec-top" 
+              className="w-full h-full object-cover object-top" 
               >
               </img>
             </div>
-            <h3 className="text-4xl font-kauushan text-[#c5b595] mb-1">
+            <h3 className="text-4xl font-kaushan text-[#c5b595] mb-1">
               Dewik
             </h3>
             <h4 className="text-sm font-serif font-semibold text-neutral-800 mb-3">
@@ -211,7 +208,7 @@ function WeddingContent() {
 
       <section
         className="relative w-full py-20 px-6 bg-cover bg-center text-center overflow-hidden"
-        style={{ backgroundImage: "url('/awal.jpg')" }}
+        style={{ backgroundImage: "url('/foto_3.jpg')" }}
       >
         <div className="absolute inset-0 bg-[#f7f2e8]/80 backdrop-blur-[2px]"/>
         <div className="relative z-10 max-w-2xl mx-auto flex flex-col items-center">
@@ -233,7 +230,7 @@ function WeddingContent() {
             </div>
 
             <a
-              href="https://maps.google.com"
+              href="https://maps.app.goo.gl/GBuD34uwvCrD8gDG6"
               target="_blank"
               rel="noopener noreferrer"
               className="inline-block px-7 py-2.5 rounded-full bg-[#b89f6d] text-white text-xs font-medium tracking-wider uppercase shadow-sm hover:opacity-90 transition"
@@ -304,21 +301,128 @@ function WeddingContent() {
           </div>
         </div>
       </section>
-      
-      {/* Amplop Digital */}
-      <section className="p-8 rounded-2xl bg-[var(--bg-card)] shadow-sm border border-black/5 space-y-3">
-        <h3 className="text-xl font-serif">Amplop Digital</h3>
-        <p className="text-sm text-[var(--text-muted)]">Bank BCA — a.n. Raka Pratama</p>
-        <p className="text-xl font-mono font-semibold tracking-wider">1234567890</p>
-        <button
-          onClick={copyAccount}
-          className="inline-flex items-center gap-2 px-5 py-2 rounded-full bg-[var(--accent)] text-white text-sm cursor-pointer"
-        >
-          {copied ? <Check className="w-4 h-4" /> : <Copy className="w-4 h-4" />}
-          {copied ? "Nomor Disalin!" : "Salin Rekening"}
-        </button>
+
+      <section className="w-full py-16 px-6 bg-white flex justify-center">
+        <div className="w-full max-w-lg rounded-3xl overflow-hidden shadow-md bg-[#e5ddca]">
+          <div className="relative w-full h-80 sm:h-96">
+            <img
+              src="/foto_5.webp"
+              alt="Agus & Dewik"
+              className="w-full h-full object-cover"
+            />
+            <div className="absolute inset-x-0 bottom-0 h-32 bg-gradient-to-t from-[#e5ddca] via-[#e5ddca]/70 to-transparent" />
+          </div>
+          <div className="px-6 sm:px-8 pb-10 pt-2 text-center font-serif text-neutral-800 space-y-4">
+            <p className="text-sm sm:text-base italic leading-relaxed">
+              Ihaiva stam ma vi yaustam, visvam ayur vyasnutam, kridantau putrair
+              naptrbhih, modamanau sve grhe.
+            </p>
+            <p className="text-base sm:text-lg font-semibold italic">
+              (Rg Veda X.85.42)
+            </p>
+            <p className="text-sm sm:text-base italic leading-relaxed text-neutral-700">
+              Wahai pasangan suami-istri, semoga kalian tetap bersatu dan tidak pernah
+              terpisahkan. Semoga kalian mencapai hidup penuh kebahagiaan, tinggal di
+              rumah yang penuh kegembiraan bersama seluruh keturunanmu.
+            </p>
+          </div>
+        </div>
       </section>
 
+      <section className="w-full py-20 px-6 bg-white text-center">
+        <h2 className="text-5xl md:text-6xl font-kaushan text-neutral-800 mb-14">
+          Momen Bahagia
+        </h2>
+        <div className="max-w-3xl mx-auto grid grid-cols-3 gap-3 md:gap-4">
+          <div className="aspect-square overflow-hidden rounded-xl shadow-md">
+            <img
+              src="/foto_3.jpg"
+              alt="Momen Bahagia 1"
+              className="w-full h-full object-cover hover:scale-105 transition duration-500"
+            />
+          </div>
+          <div className="aspect-square overflow-hidden rounded-xl shadow-md">
+            <img
+              src="/foto_1.jpg"
+              alt="Momen Bahagia 2"
+              className="w-full h-full object-cover hover:scale-105 transition duration-500"
+            />
+          </div>
+          <div className="aspect-square overflow-hidden rounded-xl shadow-md">
+            <img
+              src="/foto_2.webp"
+              alt="Momen Bahagia 3"
+              className="w-full h-full object-cover hover:scale-105 transition duration-500"
+            />
+          </div>
+          <div className="aspect-square overflow-hidden rounded-xl shadow-md">
+            <img
+              src="/pria.jpg"
+              alt="Momen Bahagia 4"
+              className="w-full h-full object-cover hover:scale-105 transition duration-500"
+            />
+          </div>
+          <div className="aspect-square overflow-hidden rounded-xl shadow-md">
+            <img
+              src="/foto_4.jpg"
+              alt="Momen Bahagia 5"
+              className="w-full h-full object-cover hover:scale-105 transition duration-500"
+            />
+          </div>
+          <div className="aspect-square overflow-hidden rounded-xl shadow-md">
+            <img
+              src="/wanita.jpg"
+              alt="Momen Bahagia 6"
+              className="w-full h-full object-cover hover:scale-105 transition duration-500"
+            />
+          </div>
+        </div>
+
+      </section>
+      
+      {/* Amplop Digital */}
+      <section className="w-full p-8 rounded-2xl bg-[var(--bg-card)] shadow-sm border border-black/5 flex flex-col items-center text-center">
+        <h2 className="text-5xl md:text-6xl font-kaushan text-center text-neutral-800 mb-10">
+          Wedding Gift
+        </h2>
+        <p className="text-sm sm:text-base italic leading-relaxed text-neutral-700 mb-8">
+          Tanpa mengurangi rasa hormat, bagi tamu yang ingin mengirimkan tanda kasih melalui transfer, berikut informasi rekening kami
+        </p>
+        <div className="w-full max-w-md px-8 py-12 rounded-2xl bg-white/45 backdrop-blur-md border border-white/60 shadow-sm text-center space-y-3">
+          <h3 className="text-xl font-serif">Amplop Digital</h3>
+          <p className="text-sm text-[var(--text-muted)]">Bank BCA — Agus &amp; Dewik</p>
+          <p className="text-xl font-mono font-semibold tracking-wider">1234567890</p>
+          <button
+            onClick={copyAccount}
+            className="inline-flex items-center gap-2 px-5 py-2 rounded-full bg-[var(--accent)] text-white text-sm cursor-pointer"
+          >
+            {copied ? <Check className="w-4 h-4" /> : <Copy className="w-4 h-4" />}
+            {copied ? "Nomor Disalin!" : "Salin Rekening"}
+          </button>
+        </div>
+      </section>
+
+      <section className="w-full p-8 rounded-2xl bg-[var(--bg-card)] shadow-sm border border-black/5 flex flex-col items-center text-center">
+        <h2 className="mt-15 text-5xl md:text-6xl font-kaushan text-center text-neutral-800 mb-10">
+          Matur Sukseme
+        </h2>
+      </section>
+      <footer className="w-full py-10 px-6 bg-[#f6efe2] text-center border-t border-black/5">
+        <p className="text-xs font-serif text-neutral-600 tracking-wide">
+          Dibuat dengan <span className="text-red-500">❤</span> oleh{" "}
+          <a
+            href="https://instagram.com/"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="font-semibold text-neutral-800 hover:text-[#baa46d] transition underline underline-offset-4 decoration-[#baa46d]/60"
+          >
+            Agus Darmayoga
+          </a>
+        </p>
+        <p className="text-[11px] text-neutral-400 mt-1.5 tracking-widest uppercase">
+          &copy; {new Date().getFullYear()} Undangan Digital
+        </p>
+      </footer>
 
       {/* Tombol Musik Mengambang */}
       <audio ref={audioRef} src="/bidadari.mp3" loop preload="auto" />
@@ -334,6 +438,7 @@ function WeddingContent() {
     </main>
   );
 }
+
 
 export default function Home() {
   return (
