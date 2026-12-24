@@ -152,7 +152,7 @@ function WeddingContent() {
           <div className="flex flex-col items-center">
             <div className="w-65 h-72 rounded-full overflow-hidden shadow-md mb-6 border-4 border-[var(--bg-primary)]">
               <img
-              src="/pria.jpg"
+              src="/Pria.jpg"
               alt="Mempelai Pria"
               className="w-full h-full object-cover object-top" 
               >
@@ -179,7 +179,7 @@ function WeddingContent() {
           <div className="flex flex-col items-center">
             <div className="w-65 h-72 rounded-full overflow-hidden shadow-md mb-6 border-4 border-[var(--bg-primary)]">
               <img
-              src="/wanita.jpg"
+              src="/Wanita.jpg"
               alt="Mempelai Wanita"
               className="w-full h-full object-cover object-top" 
               >
@@ -357,7 +357,7 @@ function WeddingContent() {
           </div>
           <div className="aspect-square overflow-hidden rounded-xl shadow-md">
             <img
-              src="/pria.jpg"
+              src="/Pria.jpg"
               alt="Momen Bahagia 4"
               className="w-full h-full object-cover hover:scale-105 transition duration-500"
             />
@@ -371,7 +371,7 @@ function WeddingContent() {
           </div>
           <div className="aspect-square overflow-hidden rounded-xl shadow-md">
             <img
-              src="/wanita.jpg"
+              src="/Wanita.jpg"
               alt="Momen Bahagia 6"
               className="w-full h-full object-cover hover:scale-105 transition duration-500"
             />
